@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Skidtajming – fördröjd FIS-livetiming",
+  "short_name": "Skidtajming",
+  "version": "0.1.0",
+  "description": "Fördröjer FIS liveresultat så att de inte ligger före tv-bilden.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://live.fis-ski.com/*", "http://live.fis-ski.com/*"],
+      "js": ["skidtajming.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "skidtajming@fjellandermedia",
+      "strict_min_version": "128.0"
+    }
+  }
+}

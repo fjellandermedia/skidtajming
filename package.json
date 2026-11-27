@@ -1,0 +1,12 @@
+{
+  "name": "skidtajming",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fördröjer FIS liveresultat så att de inte ligger före tv-bilden.",
+  "scripts": {
+    "test": "node test/alpine.e2e.mjs && node test/crosscountry.e2e.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0"
+  }
+}
