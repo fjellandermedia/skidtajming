@@ -588,29 +588,41 @@
   function buildUi() {
     const host = document.createElement('skidtajming-ui');
     const root = host.attachShadow({ mode: 'closed' });
-    root.innerHTML = `
-      <style>${CSS}</style>
-      <div class="overlay" hidden>
-        <h2>Fördröjer liveresultaten</h2>
-        <div class="big"></div>
-        <p class="msg"></p>
-        <button class="link" data-act="dismiss">Visa ändå</button>
-      </div>
-      <div class="panel">
-        <button class="pill" data-act="toggle" title="Skidtajming – fördröjning">
-          <span class="dot"></span><span>⏱ <b class="pillDelay"></b></span>
-        </button>
-        <div class="body" hidden>
-          <div class="title"><span>Fördröjning</span><button data-act="toggle" title="Minimera">–</button></div>
-          <div class="row">
-            <button data-step="-5">−5</button><button data-step="-1">−1</button>
-            <input type="number" min="0" max="${MAX_DELAY}" step="1" aria-label="Fördröjning i sekunder">
-            <button data-step="1">+1</button><button data-step="5">+5</button>
-          </div>
-          <button class="sync" data-act="sync">🏁 Synka – tryck vid målgång i tv</button>
-          <div class="status"></div>
-        </div>
-      </div>`;
+    const h = (tag, attrs = {}, ...children) => {
+      const node = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === 'hidden') node.hidden = v;
+        else node.setAttribute(k, v);
+      }
+      for (const c of children) node.append(c);
+      return node;
+    };
+    const style = document.createElement('style');
+    style.textContent = CSS;
+    const button = (attrs, text) => h('button', attrs, text);
+    root.append(
+      style,
+      h('div', { class: 'overlay', hidden: true },
+        h('h2', {}, 'Fördröjer liveresultaten'),
+        h('div', { class: 'big' }),
+        h('p', { class: 'msg' }),
+        button({ class: 'link', 'data-act': 'dismiss' }, 'Visa ändå')),
+      h('div', { class: 'panel' },
+        h('button', { class: 'pill', 'data-act': 'toggle', title: 'Skidtajming – fördröjning' },
+          h('span', { class: 'dot' }),
+          h('span', {}, '⏱ ', h('b', { class: 'pillDelay' }))),
+        h('div', { class: 'body', hidden: true },
+          h('div', { class: 'title' },
+            h('span', {}, 'Fördröjning'),
+            button({ 'data-act': 'toggle', title: 'Minimera' }, '–')),
+          h('div', { class: 'row' },
+            button({ 'data-step': '-5' }, '−5'),
+            button({ 'data-step': '-1' }, '−1'),
+            h('input', { type: 'number', min: '0', max: String(MAX_DELAY), step: '1', 'aria-label': 'Fördröjning i sekunder' }),
+            button({ 'data-step': '1' }, '+1'),
+            button({ 'data-step': '5' }, '+5')),
+          button({ class: 'sync', 'data-act': 'sync' }, '🏁 Synka – tryck vid målgång i tv'),
+          h('div', { class: 'status' }))));
     const el = (sel) => root.querySelector(sel);
     ui = {
       host,

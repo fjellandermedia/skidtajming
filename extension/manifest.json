@@ -11,8 +11,13 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://live.fis-ski.com/*", "http://live.fis-ski.com/*"],
-      "js": ["skidtajming.js"],
+      "matches": [
+        "https://live.fis-ski.com/*",
+        "http://live.fis-ski.com/*"
+      ],
+      "js": [
+        "skidtajming.js"
+      ],
       "run_at": "document_start",
       "world": "MAIN"
     }
@@ -20,7 +25,15 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "skidtajming@fjellandermedia",
-      "strict_min_version": "128.0"
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
     }
   }
 }

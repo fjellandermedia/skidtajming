@@ -4,18 +4,44 @@ Webbläsartillägg som **fördröjer FIS liveresultat** (live.fis-ski.com) så a
 de inte ligger före tv-bilden. Du ställer själv in fördröjningen, eller trycker
 på **Synka** när du ser en målgång i tv.
 
-## Installera (Chrome, Edge, Brave, Arc)
+## Installera i Chrome, Edge, Brave eller Arc
 
 1. Ladda ner repot (grön **Code**-knapp → *Download ZIP*) och packa upp det.
 2. Öppna `chrome://extensions` och slå på **Utvecklarläge** uppe till höger.
 3. Klicka **Läs in okomprimerat tillägg** och välj mappen `extension`.
 4. Öppna en livesida på live.fis-ski.com.
 
-**Firefox (128 eller senare):** öppna `about:debugging` → *Den här Firefox* →
-*Läs in tillfälligt tillägg* och välj `extension/manifest.json`. Firefox tar
-bort tillägget när webbläsaren startas om.
+## Installera i Firefox (140 eller senare)
 
-**Safari / userscript:** `extension/skidtajming.js` är också ett userscript.
+Firefox installerar bara tillägg som Mozilla har signerat. Signeringen är
+gratis och automatisk, och tillägget behöver inte publiceras.
+
+1. **Packa tillägget.** Zippa *innehållet* i mappen `extension`, så att
+   `manifest.json` ligger direkt i zip-filen och inte i en undermapp.
+   - Mac: öppna mappen `extension`, markera allt, högerklicka och välj
+     *Komprimera*.
+   - Med Node: `npm install && npm run build:firefox` ger
+     `dist/skidtajming-firefox.zip`.
+2. **Signera.** Logga in på <https://addons.mozilla.org/developers/> och välj
+   *Submit a New Add-on*. Välj **On your own** (egen distribution, inte
+   publicerad) och ladda upp zip-filen. Granskningen är automatisk och tar
+   oftast några minuter.
+3. **Installera.** Ladda ner den signerade `.xpi`-filen från sidan för
+   tillägget och dra den till ett Firefox-fönster. Bekräfta installationen.
+
+Syns inte panelen på live.fis-ski.com? Gå till `about:addons` → Skidtajming →
+fliken *Behörigheter* och tillåt åtkomst till live.fis-ski.com.
+
+**Prova utan att signera:** gå till `about:debugging` → *Den här Firefox* →
+*Läs in tillfälligt tillägg* och välj `extension/manifest.json`. Tillägget
+försvinner när Firefox startas om.
+
+**Nya versioner:** höj `version` i `extension/manifest.json`, zippa igen och
+ladda upp under *Upload New Version* på samma sida.
+
+## Safari och userscript
+
+`extension/skidtajming.js` är också ett userscript.
 Det fungerar i till exempel Tampermonkey eller appen *Userscripts* för Safari.
 
 ## Använda
@@ -67,5 +93,7 @@ simulerar livedatan:
 
 ```bash
 npm install
+npx playwright install chromium
 npm test
+npm run lint:firefox
 ```

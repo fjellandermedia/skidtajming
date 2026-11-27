@@ -38,7 +38,10 @@ function updt(n) {
 
 const network = { main: 0, updt: 0 };
 const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
-const browser = await chromium.launch(proxy ? { proxy: { server: proxy } } : {});
+const browser = await chromium.launch({
+  ...(proxy ? { proxy: { server: proxy } } : {}),
+  ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}),
+});
 const context = await browser.newContext({ userAgent: UA, viewport: { width: 1100, height: 750 }, deviceScaleFactor: process.env.SHOT_DIR ? 2 : 1 });
 if (process.env.SHOT_DIR) await context.addInitScript(() => localStorage.setItem('skidtajming:collapsed', '0'));
 const realMain = await (await context.request.get(`https://live.fis-ski.com/${CODEX}/main.xml?t=${Date.now()}`)).text();
@@ -72,7 +75,7 @@ await page.waitForTimeout(2500);
 assert.equal(await overlayVisible(), true, 'överlägget ska täcka sidan under uppstart');
 const preparing = await page.evaluate(() => document.getElementById('root').innerText);
 assert.match(preparing, /Preparing live application|LOADING/i, 'main.xml ska hållas tillbaka under fördröjningen');
-await page.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/alpine-warmup.png` : '/dev/null' });
+if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/alpine-warmup.png` });
 
 await page.waitForTimeout((DELAY + 2) * 1000);
 assert.equal(await overlayVisible(), false, 'överlägget ska försvinna när fördröjningen är uppbyggd');
@@ -114,6 +117,6 @@ console.log('efter fördröjning 0: appen', after, 'verkligheten', count());
 assert.ok(count() - after <= 2, 'appen ska ha kommit ikapp');
 
 await page.evaluate(() => window.__skidtajming.setDelay(6));
-await page.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/alpine-running.png` : '/dev/null' });
+if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/alpine-running.png` });
 await browser.close();
 console.log('OK – alpint');

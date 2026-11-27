@@ -20,7 +20,10 @@ const start = Date.now();
 const step = () => Math.floor((Date.now() - start) / STEP_MS);
 
 const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
-const browser = await chromium.launch(proxy ? { proxy: { server: proxy } } : {});
+const browser = await chromium.launch({
+  ...(proxy ? { proxy: { server: proxy } } : {}),
+  ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}),
+});
 const context = await browser.newContext({ userAgent: UA, viewport: { width: 1100, height: 750 } });
 await context.addInitScript((d) => localStorage.setItem('skidtajming:delay', String(d)), DELAY);
 await context.addInitScript({ content: SCRIPT });
@@ -42,7 +45,7 @@ await page.waitForTimeout(3000);
 let stats = await page.evaluate(() => window.__skidtajming.stats());
 assert.ok(stats.firstDataAt !== null, 'ska ha hämtat data');
 assert.ok(Date.now() < stats.firstDataAt + DELAY * 1000, 'överlägget ska fortfarande visas');
-await page.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/cc-warmup.png` : '/dev/null' });
+if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/cc-warmup.png` });
 
 const samples = [];
 for (let i = 0; i < 12; i += 1) {
@@ -64,6 +67,6 @@ for (const s of late) {
 // Sidan ska ha gått vidare (inte fastnat).
 assert.ok(late[late.length - 1].shown > late[0].shown, 'innehållet ska uppdateras');
 
-await page.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/cc-running.png` : '/dev/null' });
+if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/cc-running.png` });
 await browser.close();
 console.log('OK – längd');

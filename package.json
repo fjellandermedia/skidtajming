@@ -4,9 +4,12 @@
   "private": true,
   "description": "Fördröjer FIS liveresultat så att de inte ligger före tv-bilden.",
   "scripts": {
-    "test": "node test/alpine.e2e.mjs && node test/crosscountry.e2e.mjs"
+    "test": "node test/alpine.e2e.mjs && node test/crosscountry.e2e.mjs",
+    "lint:firefox": "web-ext lint -s extension",
+    "build:firefox": "web-ext build -s extension -a dist --overwrite-dest --filename skidtajming-firefox.zip"
   },
   "devDependencies": {
-    "playwright": "^1.48.0"
+    "playwright": "^1.48.0",
+    "web-ext": "^10.8.0"
   }
 }
